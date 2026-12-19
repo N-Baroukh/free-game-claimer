@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Free Games Perso</title>
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body class="popup">
+  <header>
+    <h1>Free Games Perso</h1>
+    <button id="options" class="link" type="button">Réglages</button>
+  </header>
+
+  <section id="dry-banner" class="banner" hidden>
+    <p><strong>Mode simulation.</strong> L’extension cherche les jeux gratuits mais ne clique rien.</p>
+    <button id="go-live" type="button">Passer en réel</button>
+  </section>
+
+  <section>
+    <h2>Plateformes</h2>
+    <ul id="platforms" class="rows"></ul>
+  </section>
+
+  <section class="actions">
+    <button id="run-now" type="button">Vérifier maintenant</button>
+    <p id="last-run" class="muted"></p>
+    <button id="check-logins" class="secondary" type="button">Vérifier mes connexions</button>
+    <p class="muted">Ouvre brièvement un onglet en arrière-plan par plateforme pour voir si tu es connecté. Rien n’est réclamé.</p>
+  </section>
+
+  <section>
+    <h2>Derniers jeux</h2>
+    <ul id="history" class="rows"></ul>
+    <p id="history-empty" class="muted" hidden>Aucun jeu pour l’instant.</p>
+  </section>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/store.js"></script>
+  <script src="../lib/format.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

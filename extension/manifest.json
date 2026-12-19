@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Free Games Perso",
+  "version": "1.0.0",
+  "description": "Réclame automatiquement les jeux gratuits d'Epic, Steam et GOG dans ta session. Code lisible, aucun serveur, aucune télémétrie.",
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": ["alarms", "storage", "notifications"],
+  "host_permissions": [
+    "https://store-site-backend-static.ak.epicgames.com/*",
+    "https://store.epicgames.com/*",
+    "https://store.steampowered.com/*",
+    "https://www.gog.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://store.epicgames.com/*"],
+      "js": ["content/common.js", "lib/login.js", "lib/epic-page.js", "content/epic.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://store.steampowered.com/*"],
+      "js": ["content/common.js", "lib/login.js", "lib/steam-page.js", "content/steam.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://www.gog.com/*"],
+      "js": ["content/common.js", "lib/login.js", "lib/gog-claim.js", "content/gog.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Free Games Perso",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true }
+}

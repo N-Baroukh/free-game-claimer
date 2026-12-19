@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Free Games Perso — Réglages</title>
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body class="options">
+  <h1>Free Games Perso — Réglages</h1>
+  <p class="muted">Les changements sont enregistrés tout de suite.</p>
+
+  <form id="form" autocomplete="off">
+    <fieldset>
+      <legend>Plateformes à surveiller</legend>
+      <label><input type="checkbox" id="p-epic"> Epic Games</label>
+      <label><input type="checkbox" id="p-steam"> Steam</label>
+      <label><input type="checkbox" id="p-gog"> GOG</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Fréquence</legend>
+      <label>Vérifier toutes les
+        <input type="number" id="interval" min="1" max="24" step="1"> heures (1 à 24)
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Epic Games</legend>
+      <label>Pays du catalogue
+        <input type="text" id="country" maxlength="2" size="3" placeholder="FR">
+      </label>
+      <p class="muted">Code à 2 lettres. Certains jeux gratuits ne sont pas les mêmes selon le pays.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Notifications</legend>
+      <label><input type="checkbox" id="notifications"> Me prévenir quand des jeux sont ajoutés ou qu’une action de ma part est nécessaire</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Mode simulation</legend>
+      <label><input type="checkbox" id="dry-run"> Chercher les jeux gratuits sans rien cliquer ni réclamer</label>
+      <p class="muted">Utile pour vérifier que tout est lu correctement avant de passer en réel.</p>
+    </fieldset>
+  </form>
+
+  <p id="saved" class="muted" aria-live="polite"></p>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/store.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

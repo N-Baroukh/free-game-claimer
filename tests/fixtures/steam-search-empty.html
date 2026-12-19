@@ -1,0 +1,142 @@
+alse );
+		PopulateLangFilterData( [], ["english"] );
+
+		let jsonCompatData = null;
+					jsonCompatData = [];
+			
+		PopulateHWCompatFacetData( 
+			jsonCompatData,
+			[],
+			/* Show Parens */ 0, 
+			/*Show SteamOS Compat */ 0 
+		);
+	});
+</script>
+
+		<div class="search_results_count">0 results match your search.</div>
+			<script>
+		g_strUnfilteredURL = 'https://store.steampowered.com/search/?sort_by=Price_ASC&maxprice=free&category1=998&specials=1&ndl=1&ignore_preferences=1';
+	</script>
+	
+<div id="search_result_container" >
+
+	<div class="search_rule"></div>
+
+	</div>
+
+			</div>
+		</div>
+		<div data-panel="{&quot;bFocusRingRoot&quot;:true,&quot;onMoveDown&quot;:&quot;BlockMovement&quot;,&quot;flow-children&quot;:&quot;column&quot;}" class="rightcol small responsive_local_menu autocollapse_enabled" id="additional_search_options" data-gpnav="rows" >
+
+			
+
+			<div class="block search_collapse_block" data-collapse-name="price">
+				<div data-panel="{&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="block_header labs_block_header">
+					<div>Narrow by Price</div>
+				</div>
+				<div class="block_content block_content_inner" >
+					<div class="range_container" style="margin-top: 8px;">
+						<div class="range_container_inner">
+							<input data-panel="{&quot;autoFocus&quot;:true,&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="range_input" type="range" id="price_range" min="0" max="13" step="1" value="0">
+							<input id="maxprice_input" type="hidden" name="maxprice" value="free">
+						</div>
+						<div class="range_display" id="price_range_display">
+							&nbsp;
+						</div>
+						<script type="text/javascript">
+							var rgPriceStopData = [{"price":"free","label":"Free"},{"price":5,"label":"Under 5,--\u20ac"},{"price":10,"label":"Under 10,--\u20ac"},{"price":15,"label":"Under 15,--\u20ac"},{"price":20,"label":"Under 20,--\u20ac"},{"price":25,"label":"Under 25,--\u20ac"},{"price":30,"label":"Under 30,--\u20ac"},{"price":35,"label":"Under 35,--\u20ac"},{"price":40,"label":"Under 40,--\u20ac"},{"price":45,"label":"Under 45,--\u20ac"},{"price":50,"label":"Under 50,--\u20ac"},{"price":55,"label":"Under 55,--\u20ac"},{"price":60,"label":"Under 60,--\u20ac"},{"price":null,"label":"Any Price"}];
+							$J( function() {
+
+								$J('#price_range').on( 'input', function() {
+									$J('#maxprice_input').val( rgPriceStopData[this.value].price );
+									$J('#price_range_display').text( rgPriceStopData[this.value].label );
+
+									var $HideF2P = $J('.tab_filter_control_row[data-param=hidef2p]');
+									if ( this.value == 0 )
+									{
+										$HideF2P.addClass( 'disabled' );
+									}
+									else
+									{
+										$HideF2P.removeClass( 'disabled' );
+									}
+								}).trigger('input');
+
+								$J('#price_range').on( 'change', function() {
+									$J('#maxprice_input').val( rgPriceStopData[this.value].price );
+									AjaxSearchResults();
+								});
+							})
+
+							function UpdatePriceRangeControl( maxprice )
+							{
+								var $Input = $J('#price_range');
+								if ( !maxprice )
+									$Input.val( 13 );
+								else
+								{
+									for ( var i = 0; i < rgPriceStopData.length; i++ )
+									{
+										if ( rgPriceStopData[i].price == maxprice )
+										{
+											$Input.val( i );
+											break;
+										}
+									}
+								}
+								$Input.trigger('input');
+							}
+						</script>
+					</div>
+
+					<div class="block_rule"></div>
+
+					
+	<div class="tab_filter_control_row checked" data-param="specials" data-value="__toggle" data-loc="Discounts & Events" data-clientside="0">
+		<span data-panel="{&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="tab_filter_control tab_filter_control_include checked" data-param="specials" data-value="__toggle" data-loc="Discounts & Events" data-clientside="0">
+			<span class="tab_filter_label_container">
+					<span class="tab_filter_control_checkbox"></span>
+					<span class="tab_filter_control_label"  >
+						Discounts & Events					</span>
+					<span class="tab_filter_control_count" style="display: none;"></span>
+			</span>
+		</span>
+			</div>
+						
+	<div class="tab_filter_control_row " data-param="hidef2p" data-value="__toggle" data-loc="Hide free to play items" data-clientside="0">
+		<span data-panel="{&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="tab_filter_control tab_filter_control_include " data-param="hidef2p" data-value="__toggle" data-loc="Hide free to play items" data-clientside="0">
+			<span class="tab_filter_label_container">
+					<span class="tab_filter_control_checkbox"></span>
+					<span class="tab_filter_control_label"  >
+						Hide free to play items					</span>
+					<span class="tab_filter_control_count" style="display: none;"></span>
+			</span>
+		</span>
+			</div>
+	
+				</div>
+			</div>
+
+			
+						
+			<div class="block search_collapse_block" data-collapse-name="tags">
+				<div data-panel="{&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="block_header labs_block_header">
+					<div>Narrow by tag</div>
+				</div>
+				<div class="block_content block_content_inner" >
+					<div id="TagFilter_Container"  style="max-height: 150px; overflow: hidden;" >
+						
+	<div class="tab_filter_control_row " data-param="tags" data-value="492" data-loc="Indie" data-clientside="0">
+		<span data-panel="{&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="tab_filter_control tab_filter_control_include " data-param="tags" data-value="492" data-loc="Indie" data-clientside="0">
+			<span class="tab_filter_label_container">
+					<span class="tab_filter_control_checkbox"></span>
+					<span class="tab_filter_control_label"  >
+						Indie					</span>
+					<span class="tab_filter_control_count" style="display: none;"></span>
+			</span>
+		</span>
+					<span class="tab_filter_control_not " data-param="untags" data-value="492" data-icon="https://store.fastly.steamstatic.com/public/images/search_crouton_not.svg" data-loc="Indie" data-clientside="0" data-tooltip-text="Exclude results with this tag" ><img src="https://store.fastly.steamstatic.com/public/images/search_checkbox_not.svg" width="16px" height="16px"></span>
+			</div>
+	
+	<div class="tab_filter_control_row " data-param="tags" data-value="19" data-loc="Action" data-clientside="0">
+		<span data-panel="{&quot;focusable&quot;:true,&quot;clickOnActivate&quot;:true}" role="button" class="t
